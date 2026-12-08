@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bilgi Evrimi</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1b2238;--mut:#667;--pri:#4f46e5;--pri2:#7c3aed;--bd:#e2e6f0;--ok:#16a34a;--no:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--card:#181c30;--tx:#e8ebf7;--mut:#99a;--bd:#2a3050;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1220;--card:#181c30;--tx:#e8ebf7;--mut:#99a;--bd:#2a3050;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.3rem;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px}
+button.p{background:linear-gradient(90deg,var(--pri),var(--pri2));color:#fff;border:0}
+button:hover{opacity:.9}
+main{max-width:980px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-bottom:16px}
+.hero{text-align:center;padding:30px 10px}.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);margin:0 0 8px}.hero p{color:var(--mut);margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;margin:5px 0 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+label{font-size:.9rem;color:var(--mut)}
+.auth{max-width:440px;margin:0 auto}
+.msg{min-height:1.2em;font-size:.9rem;color:var(--no)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.sub{padding:16px;border-radius:14px;border:1px solid var(--bd);background:var(--bg);text-align:left}.sub b{display:block;font-size:1.05rem}.sub.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:6px;min-width:90px}th{background:var(--bg)}
+td input{margin:0;padding:6px}
+.chat{height:340px;overflow:auto;border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--bg);margin-bottom:10px}
+.b{max-width:85%;padding:8px 12px;border-radius:12px;margin:6px 0;white-space:pre-wrap}.u{background:var(--pri);color:#fff;margin-left:auto}.a{background:var(--card);border:1px solid var(--bd)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.opt.ok{background:var(--ok);color:#fff}.opt.no{background:var(--no);color:#fff}
+.row{display:flex;gap:8px}.row input{margin:0}
+.hide{display:none}.tag{font-size:.75rem;background:var(--bg);border:1px solid var(--bd);border-radius:20px;padding:2px 8px;color:var(--mut)}
+:root{--bg:#f3f7f6;--card:#fff;--tx:#12263a;--mut:#5b6b7a;--pri:#0d9488;--pri2:#6366f1;--bd:#dbe5e3;--sh:0 8px 30px rgba(13,60,70,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1620;--card:#11202d;--tx:#e6f1f0;--mut:#8aa3a8;--bd:#1f3441;--sh:0 8px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0a1620;--card:#11202d;--tx:#e6f1f0;--mut:#8aa3a8;--bd:#1f3441;--sh:0 8px 30px rgba(0,0,0,.35)}
+body{background:radial-gradient(900px 420px at 5% -10%,color-mix(in srgb,var(--pri) 16%,transparent),transparent),radial-gradient(800px 420px at 100% 0,color-mix(in srgb,var(--pri2) 14%,transparent),transparent),var(--bg);background-attachment:fixed;min-height:100vh}
+main{max-width:1040px}
+header{backdrop-filter:blur(10px);padding:10px 20px}
+.logo{display:flex;align-items:center;gap:8px;background:none;color:var(--tx);-webkit-background-clip:initial;background-clip:initial;font-size:1.25rem;letter-spacing:-.3px}
+.logo b{background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{box-shadow:var(--sh);border-radius:20px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+button{transition:transform .15s,box-shadow .15s,border-color .15s}button:hover{transform:translateY(-1px);opacity:1}
+button.p{box-shadow:0 6px 16px color-mix(in srgb,var(--pri) 38%,transparent);padding:10px 16px;font-weight:600}
+.tabs button{border-radius:99px}.tabs button.on{background:linear-gradient(90deg,var(--pri),var(--pri2));border-color:transparent;color:#fff}
+input:focus,select:focus{outline:2px solid var(--pri);border-color:transparent}
+#landing{display:grid;gap:24px;align-items:center}
+.hero{padding:24px 6px}.hero h1{line-height:1.1;letter-spacing:-1px;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.3rem;font-weight:500;color:var(--tx);line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}.chips span{padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--bd);font-size:.85rem}
+@media(min-width:820px){#landing{grid-template-columns:1.1fr .9fr}.hero{text-align:left}.chips{justify-content:flex-start}}
+.auth{width:100%;max-width:720px;margin:0 auto;padding:36px}#atabs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:0}#atabs button{padding:48px 14px;font-size:1.7rem;font-weight:800;border-radius:24px;min-height:150px}#atabs button.on{box-shadow:0 10px 26px color-mix(in srgb,var(--pri) 38%,transparent)}#aform input,#aform select{padding:16px 16px;font-size:1.2rem}#aform label{font-size:1.05rem}#go{padding:18px;font-size:1.3rem}@media(min-width:820px){#landing{grid-template-columns:.8fr 1.2fr}}@media(max-width:480px){#atabs button{font-size:1.25rem;min-height:110px;padding:30px 8px}.auth{padding:20px}}#aform:not(.hide){margin-top:16px}
+.sub{border-top:4px solid var(--ac,var(--pri));transition:transform .15s,box-shadow .15s}.sub:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.grid .sub:nth-child(5n+1){--ac:#6366f1}.grid .sub:nth-child(5n+2){--ac:#ec4899}.grid .sub:nth-child(5n+3){--ac:#0d9488}.grid .sub:nth-child(5n+4){--ac:#f59e0b}.grid .sub:nth-child(5n){--ac:#0ea5e9}
+.sub.on{box-shadow:0 0 0 2px var(--ac) inset}
+.u{background:linear-gradient(90deg,var(--pri),var(--pri2))}.b{border-radius:14px}
+.opt{padding:12px 14px}.opt:hover:not(:disabled){border-color:var(--pri)}
+th{background:color-mix(in srgb,var(--pri) 10%,var(--bg))}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#landing{display:block}.hero{text-align:center}.chips{justify-content:center}
+.authgrid{display:grid;gap:20px;grid-template-columns:1fr;max-width:1000px;margin:0 auto}
+@media(min-width:820px){.authgrid{grid-template-columns:1fr 1fr}}
+.ac{padding:28px;margin:0}.ac h2{margin:0 0 16px;font-size:1.6rem}
+.ac input,.ac select{padding:14px;font-size:1.1rem}.ac button.p{width:100%;padding:16px;font-size:1.15rem}
+#sec-login{border-top:6px solid #6366f1}#sec-student{border-top:6px solid #0d9488}#sec-parent{border-top:6px solid #f59e0b}#sec-signup{border-top:6px solid #ec4899}
+#ntabs{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M9 3c0 8 14 8 14 13S9 24 9 29" stroke="#0d9488" stroke-width="3"/><path d="M23 3c0 8-14 8-14 13s14 8 14 13" stroke="#6366f1" stroke-width="3"/><path d="M12 8h8M10.5 16h11M12 24h8" stroke="#f59e0b" stroke-width="2"/></svg><span>Bilgi <b>Evrimi</b></span></span>
+  <div>
+    <span id="who" class="tag hide"></span>
+    <button id="theme" title="Koyu/Açık mod">🌙</button>
+    <button id="out" class="hide">Çıkış</button>
+  </div>
+</header>
+<main>
+<section id="landing">
+  <div class="authgrid">
+    <form class="card ac" id="sec-login" data-m="login" novalidate>
+      <h2>🔑 Giriş Yap</h2>
+      
+      <label>Kullanıcı adı</label><input name="user" autocomplete="username">
+      <label>Şifre</label><input name="pass" type="password" autocomplete="current-password">
+      <div class="msg"></div>
+      <button class="p" type="submit">Giriş Yap</button>
+    </form>
+    <form class="card ac" id="sec-student" data-m="student" novalidate>
+      <h2>🎒 Öğrenci Girişi</h2>
+      
+      <label>Kullanıcı adı</label><input name="user" autocomplete="username">
+      <label>Şifre</label><input name="pass" type="password" autocomplete="current-password">
+      <div class="msg"></div>
+      <button class="p" type="submit">Öğrenci Olarak Giriş</button>
+    </form>
+    <form class="card ac" id="sec-parent" data-m="parent" novalidate>
+      <h2>👪 Veli Girişi</h2>
+      
+      <label>Kullanıcı adı</label><input name="user" autocomplete="username">
+      <label>Şifre</label><input name="pass" type="password" autocomplete="current-password">
+      <div class="msg"></div>
+      <button class="p" type="submit">Veli Olarak Giriş</button>
+    </form>
+    <form class="card ac" id="sec-signup" data-m="signup" novalidate>
+      <h2>✍️ Kaydol</h2>
+      <label>Ad Soyad</label><input name="fullname" autocomplete="name">
+      <label>Hesap türü</label><select name="role"><option value="student">Öğrenci</option><option value="parent">Veli</option></select>
+      <div class="f-grade"><label>Sınıf</label><select name="grade"><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+      <div class="f-link hide"><label>Öğrencinin kullanıcı adı</label><input name="link"></div>
+      <div class="f-email hide"><label>E-posta (quiz bildirimleri için, isteğe bağlı)</label><input name="email" type="email" autocomplete="email"></div>
+      <label>Kullanıcı adı</label><input name="user" autocomplete="username">
+      <label>Şifre</label><input name="pass" type="password" autocomplete="new-password">
+      <div class="msg"></div>
+      <button class="p" type="submit">Kaydol</button>
+    </form>
+  </div>
+</section>
+
+<section id="app" class="hide">
+  <div class="tabs" id="ntabs">
+    <button data-v="konu" class="on">📚 Dersler</button>
+    <button data-v="prog">🗓️ Ders Programı</button>
+    <button data-v="quiz">📝 Quiz</button>
+    <button data-v="ask">🤖 Ders Asistanı</button>
+    <button data-v="veli" class="hide" id="vtab">👪 Gelişim</button>
+  </div>
+  <div id="v-goal" class="card"></div>
+  <div id="v-konu" class="card"></div>
+  <div id="v-prog" class="card hide"></div>
+  <div id="v-quiz" class="card hide"></div>
+  <div id="v-ask" class="card hide">
+    <h3>Ders Asistanı</h3><p style="color:var(--mut);margin-top:0">Yalnızca ortaokul dersleriyle ilgili soruları yanıtlarım.</p>
+    <div class="chat" id="chat"><div class="b a">Merhaba! Ders konularıyla ilgili bir soru sor. Örnek: “Fotosentez nedir?”, “Ünlü uyumu nedir?”, “12*7 kaç eder?”</div></div>
+    <div class="row"><input id="q" placeholder="Sorunu yaz..."><button class="p" id="send">Gönder</button></div>
+  </div>
+  <div id="v-veli" class="card hide"></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// ---- depolama (hata durumunda bellekte) ----
+const mem={};let me=null,SERVER=false;
+const SYNC=/^be_(day|notes|prog|sc)_/,timers={};
+const tok={get(){try{return localStorage.getItem('be_token')}catch(e){return mem.tok||null}},set(v){try{v?localStorage.setItem('be_token',v):localStorage.removeItem('be_token')}catch(e){mem.tok=v}}};
+async function api(path,o={}){const t=tok.get();const r=await fetch(path,{method:o.method||'GET',headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:o.body?JSON.stringify(o.body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Bir hata oluştu.');return j}
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}},
+set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}
+ if(SERVER&&SYNC.test(k)&&me&&me.role==='student'){clearTimeout(timers[k]);timers[k]=setTimeout(()=>api('/api/data/'+k,{method:'PUT',body:{value:v}}).catch(()=>{}),600)}}};
+async function ping(){try{const r=await fetch('/api/health');const j=await r.json();return j&&j.app==='bilgi-evrimi'}catch(e){return false}}
+async function pull(){const d=await api('/api/data'+(me.role==='parent'?'?of='+encodeURIComponent(me.child):''));for(const k in d){try{localStorage.setItem(k,JSON.stringify(d[k]))}catch(e){mem[k]=d[k]}}}
+const mk=r=>({u:r.username,name:r.name,role:r.role,grade:r.grade,child:r.child,childName:r.childName,childGrade:r.childGrade});
+// ---- tema ----
+function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').textContent=t==='dark'?'☀️':'🌙';st.set('be_theme',t)}
+setTheme(st.get('be_theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+// ---- ders içeriği ----
+const T=(g,n,k,x)=>({g,n,k:k.split(','),x});
+const D={
+"Matematik":{i:"➗",t:[
+T(5,"Doğal Sayılar ve İşlemler","doğal sayı,milyon,işlem önceliği,toplama,çıkarma,çarpma,bölme","Doğal sayılar 0, 1, 2, 3… diye devam eder; basamaklar sağdan sola birler, onlar, yüzler şeklinde gider. İşlem önceliği: parantez, çarpma/bölme, toplama/çıkarma. 2 + 3 × 4 = 14."),
+T(5,"Kesirler","kesir,pay,payda,bileşik kesir,tam sayılı","Kesirde pay alınan parça sayısını, payda bütünün kaç eş parçaya bölündüğünü gösterir. Paydaları eşit kesirlerde paylar toplanır: 2/7 + 3/7 = 5/7."),
+T(5,"Ondalık Gösterim","ondalık,onda bir,yüzde bir,virgül","Virgülden sonraki basamaklar onda bir, yüzde bir, binde bir diye gider: 0,5 = 5/10. Toplama ve çıkarmada virgüller alt alta getirilir."),
+T(5,"Yüzdeler","yüzde,yüzdelik,indirim","Yüzde, paydası 100 olan kesirdir: %25 = 25/100 = 1/4. 200’ün %20’si = 200 × 20 / 100 = 40."),
+T(5,"Çevre ve Alan","çevre,alan,dikdörtgen,kare","Dikdörtgenin çevresi 2 × (a + b), alanı a × b; karenin çevresi 4 × a, alanı a × a’dır. Alan birim karelerle ölçülür."),
+T(5,"Veri Toplama ve Grafikler","veri,grafik,sütun grafiği,sıklık tablosu,çetele","Veriler çetele ve sıklık tablosuyla düzenlenir, sütun grafiğiyle gösterilir. Grafikte en yüksek sütun en çok tekrar eden veriyi gösterir."),
+T(6,"Çarpanlar, Katlar ve Bölünebilme","çarpan,kat,bölünebilme,bölen","Bir sayıyı tam bölen sayılar onun çarpanlarıdır (12: 1, 2, 3, 4, 6, 12). 2 ile bölünme: son rakam çift; 3 ile: rakamlar toplamı 3’ün katı; 5 ile: son rakam 0 ya da 5; 9 ile: rakamlar toplamı 9’un katı."),
+T(6,"Asal Sayılar, EBOB ve EKOK","asal,ebob,ekok,asal çarpan","Asal sayı yalnız 1’e ve kendisine bölünür: 2, 3, 5, 7, 11. EBOB ortak bölenlerin en büyüğü, EKOK ortak katların en küçüğüdür. 12 ve 18 için EBOB = 6, EKOK = 36."),
+T(6,"Tam Sayılar","tam sayı,negatif,pozitif,mutlak değer","Tam sayılar negatifler, sıfır ve pozitiflerden oluşur. Aynı işaretliler toplanıp ortak işaret yazılır; farklı işaretlilerde büyükten küçük çıkarılır. Çarpmada aynı işaret (+), farklı işaret (−): (−3)×(−4) = 12."),
+T(6,"Kesirlerle İşlemler","kesirlerle işlem,genişletme,sadeleştirme,payda eşitleme","Toplama ve çıkarmada önce paydalar eşitlenir: 1/2 + 1/3 = 3/6 + 2/6 = 5/6. Çarpmada paylar ve paydalar kendi aralarında çarpılır; bölmede ikinci kesir ters çevrilerek çarpılır."),
+T(6,"Oran","oran,orantı,karşılaştırma","Oran, aynı cinsten iki çokluğun bölme yoluyla karşılaştırılmasıdır. 12 kız, 8 erkek öğrencinin kız/erkek oranı 12/8 = 3/2’dir."),
+T(6,"Cebirsel İfadeler","cebirsel ifade,değişken,katsayı,terim,harf","Değişkenler bilinmeyen ya da değişen sayıları gösteren harflerdir. 3x + 5’te 3 katsayı, x değişken, 5 sabit terimdir. x = 2 için değer: 3·2 + 5 = 11."),
+T(6,"Açılar ve Üçgenler","açı,üçgen,dar açı,dik açı,geniş açı,açıortay","Dar açı 90°’den küçük, dik açı 90°, geniş açı 90°’den büyüktür. Bir üçgenin iç açıları toplamı 180°’dir. Kenarlarına göre üçgenler: eşkenar, ikizkenar, çeşitkenar."),
+T(6,"Veri Analizi","ortalama,ortanca,tepe değeri,aritmetik ortalama,medyan","Aritmetik ortalama = veriler toplamı / veri sayısı. Ortanca sıralı verinin ortasındaki değer, tepe değeri en çok tekrar eden değerdir."),
+T(7,"Rasyonel Sayılar","rasyonel,rasyonel sayı,denk kesir","Rasyonel sayılar a/b biçiminde yazılabilen sayılardır (b ≠ 0): 3/4, −2/5, 0,25. Sayı doğrusunda sıralanır, aynı kesir kuralları ve işaret kuralları uygulanır."),
+T(7,"Oran ve Orantı","doğru orantı,ters orantı,orantı sabiti","Doğru orantıda biri artınca diğeri aynı oranda artar (y/x sabit). Ters orantıda biri artınca diğeri azalır ve çarpımları sabittir (x·y = k)."),
+T(7,"Denklemler","denklem,bilinmeyen,eşitlik,birinci dereceden","Denklemde bilinmeyeni yalnız bırakmak için eşitliğin iki tarafına aynı işlem uygulanır. 2x + 3 = 11 → 2x = 8 → x = 4."),
+T(7,"Çember ve Daire","çember,daire,yarıçap,çap,pi,π","Çemberin çevresi 2πr, dairenin alanı πr²’dir. Çap yarıçapın iki katıdır. π yaklaşık 3,14’tür."),
+T(8,"Üslü İfadeler","üslü,üs,kuvvet,taban,bilimsel gösterim","aⁿ, a’nın n kez kendiyle çarpımıdır. Aynı tabanlı çarpımda üsler toplanır: 2³ × 2² = 2⁵. a⁰ = 1’dir. Çok büyük/küçük sayılar a × 10ⁿ biçiminde yazılır."),
+T(8,"Kareköklü İfadeler","karekök,kareköklü,tam kare","Karekök, karesi alınınca verilen sayıyı veren pozitif sayıdır: √49 = 7. √12 = 2√3 gibi tam kareler dışarı alınır. √a × √b = √(a·b)."),
+T(8,"Cebirsel İfadeler ve Özdeşlikler","özdeşlik,çarpanlara ayırma,iki kare farkı,tam kare","(a + b)² = a² + 2ab + b², (a − b)² = a² − 2ab + b², a² − b² = (a − b)(a + b). Ortak çarpan parantezine alınarak çarpanlara ayrılır."),
+T(8,"Doğrusal Denklemler","doğrusal,eğim,denklem grafiği,y=mx","y = mx + n doğrusal denklemdir; m eğim, n y eksenini kestiği noktadır. Eğim = y’deki değişim / x’teki değişim."),
+T(8,"Eşitsizlikler","eşitsizlik,büyüktür,küçüktür","Eşitsizlikte iki tarafa aynı sayı eklenir/çıkarılırsa yön değişmez; negatif sayıyla çarpılırsa veya bölünürse yön değişir. −2x < 6 ise x > −3."),
+T(8,"Pisagor Bağıntısı","pisagor,dik üçgen,hipotenüs,katet","Dik üçgende dik kenarların kareleri toplamı hipotenüsün karesine eşittir: a² + b² = c². Örnek: 3-4-5 üçgeninde 9 + 16 = 25."),
+T(8,"Geometrik Cisimler ve Hacim","hacim,prizma,silindir,koni,geometrik cisim","Prizmanın hacmi taban alanı × yükseklik, silindirin hacmi πr²h, koninin hacmi πr²h / 3’tür."),
+T(8,"Olasılık","olasılık,zar,para atma,örnek uzay,ihtimal","Olasılık = istenen durum sayısı / tüm durum sayısı. Zarın çift gelme olasılığı 3/6 = 1/2’dir. Olasılık 0 ile 1 arasındadır.")]},
+"Türkçe":{i:"📖",t:[
+T(5,"Sözcükte Anlam","gerçek anlam,mecaz anlam,eş anlamlı,zıt anlamlı,eş sesli,sözcükte anlam","Gerçek anlam sözcüğün ilk akla gelen anlamıdır, mecaz anlamda başka bir anlama benzetmeyle kullanılır (tatlı dil). Eş sesli sözcükler yazılışı aynı, anlamı farklı olanlardır (yüz)."),
+T(5,"Ses Bilgisi ve Ünlü Uyumu","ünlü uyumu,büyük ünlü,küçük ünlü,ses bilgisi,ünsüz,ünlü","Türkçede 8 ünlü (a, e, ı, i, o, ö, u, ü) vardır. Büyük ünlü uyumunda kalın ünlüden sonra kalın, ince ünlüden sonra ince ünlü gelir: kitaplar, evler."),
+T(5,"Noktalama İşaretleri","noktalama,virgül,nokta,iki nokta,tırnak,soru işareti","Nokta cümle sonuna, virgül sıralı öğeler arasına konur. İki nokta açıklama ve örnek öncesinde, tırnak alıntılarda kullanılır."),
+T(5,"Yazım Kuralları","yazım,büyük harf,de da,ki,ayrı yazılır,birleşik","Bulunma eki -de/-da bitişik, bağlaç olan de/da ayrı yazılır. Özel adlar ve cümle başı büyük harfle başlar. Bağlaç olan ki ayrı yazılır."),
+T(5,"İsim ve Sıfat","isim,ad,sıfat,özel isim,cins isim,sıfat tamlaması","İsimler varlıkları karşılar; özel isim tek varlığı (Ankara), cins isim türünü (şehir) adlandırır. Sıfat isimleri niteler ya da belirtir: güzel ev, üç kitap."),
+T(6,"Deyimler ve Atasözleri","deyim,atasözü,atasözleri,deyimler","Deyimler genellikle mecaz anlamlı kalıplardır (gözden düşmek). Atasözleri öğüt veren, genel kural bildiren kalıp cümlelerdir (Damlaya damlaya göl olur)."),
+T(6,"Zamir, Zarf, Edat, Bağlaç","zamir,zarf,edat,bağlaç,ünlem,sözcük türleri","Zamir ismin yerini tutar (o, bu), zarf fiil ve sıfatları niteler (hızlı koştu). Edat tek başına anlamsızdır (için, gibi), bağlaç sözcük ve cümleleri bağlar (ve, ama)."),
+T(6,"Cümle Türleri","cümle türleri,olumlu cümle,olumsuz cümle,soru cümlesi,ünlem cümlesi,fiil cümlesi,isim cümlesi","Yüklemine göre fiil ya da isim cümlesi; anlamına göre olumlu, olumsuz, soru ve ünlem cümlesi olur. Yüklemi fiil olan cümleye fiil cümlesi denir."),
+T(6,"Paragrafta Ana Düşünce","paragraf,ana düşünce,ana fikir,yardımcı düşünce","Paragrafın konusu üzerinde durulan şeydir. Ana düşünce yazarın vermek istediği asıl mesajdır; yardımcı düşünceler onu destekler."),
+T(6,"Metin Türleri","hikâye,şiir,masal,fabl,anı,metin türleri,roman","Hikâye olay çevresinde, şiir ölçü ve uyakla, masal olağanüstü olaylarla, fabl hayvan kahramanlarla ders verici biçimde yazılır. Anı yaşanmış olayların anlatımıdır."),
+T(7,"Fiilimsiler","fiilimsi,isim-fiil,sıfat-fiil,zarf-fiil","Fiilimsiler fiil kökünden türeyip isim, sıfat ya da zarf görevi yapar: isim-fiil (-ma, -mek, -ış), sıfat-fiil (-an, -ası, -mez), zarf-fiil (-ıp, -arak, -ınca)."),
+T(7,"Cümlenin Ögeleri","cümlenin ögeleri,özne,yüklem,nesne,tümleç","Yüklem eylemi, özne eylemi yapanı bildirir. Nesne eylemden etkilenir (Ali kitabı aldı). Dolaylı tümleç yönelme, bulunma, ayrılma ekli ögedir."),
+T(7,"Anlatım Biçimleri","anlatım biçimi,öyküleyici,betimleyici,açıklayıcı,tartışmacı","Öyküleyici anlatım olay anlatır, betimleyici anlatım varlığı gözümüzde canlandırır, açıklayıcı anlatım bilgi verir, tartışmacı anlatım düşünceyi savunur."),
+T(8,"Anlatım Bozuklukları","anlatım bozukluğu,anlam belirsizliği,gereksiz sözcük","Gereksiz sözcük kullanımı, özne-yüklem uyumsuzluğu, mantık hataları ve anlam belirsizliği anlatım bozukluğu yaratır. “Geri dönmek” yerine “dönmek” yeterlidir."),
+T(8,"Fiilde Çatı","çatı,etken,edilgen,dönüşlü,işteş","Öznesi eylemi yapıyorsa etken (Ali kapıyı açtı), eylemi yapan belli değilse edilgen (Kapı açıldı), özne eylemi kendisine yapıyorsa dönüşlüdür (yıkandı)."),
+T(8,"Söz Sanatları","söz sanatı,benzetme,kişileştirme,abartma,konuşturma","Benzetme iki şey arasında ilgi kurar (aslan gibi). Kişileştirme insan olmayana insan özelliği verir, abartma bir şeyi olduğundan fazla gösterir.")]},
+"Fen Bilimleri":{i:"🔬",t:[
+T(5,"Güneş, Dünya ve Ay","güneş,dünya,ay evreleri,evre,yörünge","Dünya kendi etrafında dönerek gece-gündüzü oluşturur. Ay’ın evreleri, Güneş’ten aldığı ışığın bize farklı açılardan görünmesidir."),
+T(5,"Canlıların Sınıflandırılması","sınıflandırma,omurgalı,omurgasız,bitki,hayvan,mantar,canlılar","Canlılar ortak özelliklerine göre gruplanır. Hayvanlar omurgalı (balık, kuş, memeli) ve omurgasız (böcek, solucan) diye ayrılır."),
+T(5,"Işık ve Ses","ışık,ses,yansıma,titreşim,gölge,yankı","Işık doğrusal yayılır, gölge ışığın engellenmesiyle oluşur. Ses titreşimle oluşur, boşlukta yayılmaz; katılarda en hızlı ilerler."),
+T(5,"Kuvvetin Etkileri","kuvvet,sürtünme,newton,hareket","Kuvvet cismin hızını, yönünü veya şeklini değiştirir; birimi Newton’dur. Sürtünme hareketi zorlaştırır, ısı açığa çıkarır."),
+T(5,"Madde ve Isı","ısı,sıcaklık,hâl değişimi,erime,buharlaşma,donma,kaynama","Isı sıcak cisimden soğuğa aktarılan enerjidir. Saf maddelerde hâl değişimi sırasında sıcaklık sabit kalır."),
+T(6,"Hücre","hücre,çekirdek,sitoplazma,mitokondri,organel,hücre zarı","Hücre canlıların yapı ve görev birimidir. Hücre zarı madde geçişini düzenler, çekirdek yönetir, mitokondri enerji üretir. Bitki hücresinde hücre duvarı ve kloroplast bulunur."),
+T(6,"Vücudumuzdaki Sistemler","sindirim,dolaşım,solunum,boşaltım,destek,hareket sistemi,sistem","Sindirim besinleri küçük moleküllere ayırır, dolaşım kanı taşır, solunum gaz alışverişi yapar, boşaltım atıkları uzaklaştırır, destek ve hareket sistemi iskelet ve kaslardan oluşur."),
+T(6,"Sürat ve Hareket","sürat,hız,yol,zaman,hareket","Sürat = alınan yol / geçen zaman (v = x / t). 120 km yolu 2 saatte giden aracın sürati 60 km/sa’tir."),
+T(6,"Elektrik Devreleri","elektrik,devre,pil,ampul,seri,paralel bağlama,direnç","Devre pil, ampul, anahtar ve iletken tellerden oluşur. Seri bağlamada akım tek yoldan geçer; paralel bağlamada ampuller birbirinden bağımsız yanar."),
+T(6,"Güneş Sistemi ve Tutulmalar","güneş sistemi,tutulma,güneş tutulması,ay tutulması,gezegen","Güneş sistemi Güneş ve etrafında dönen gezegenlerden oluşur. Ay, Güneş ile Dünya arasına girerse Güneş tutulması, Dünya’nın gölgesine girerse Ay tutulması olur."),
+T(7,"Fotosentez","fotosentez,klorofil,kloroplast,oksijen,karbondioksit","Bitkiler ışık enerjisiyle karbondioksit ve suyu glikoza ve oksijene dönüştürür. CO₂ + H₂O → (ışık) → glikoz + O₂."),
+T(7,"Saf Madde ve Karışımlar","saf madde,karışım,element,bileşik,çözelti,homojen,heterojen","Saf madde tek tür taneciktenden oluşur (element, bileşik). Karışımda maddeler kimyasal bağ kurmadan bir arada bulunur; homojen karışımlar (tuzlu su) her yerde aynıdır."),
+T(7,"Işığın Madde ile Etkileşimi","ışığın madde,saydam,yarı saydam,opak,ışık soğurma,kırılma","Işık saydam maddelerden geçer, opak maddelerce engellenir, yarı saydamlarda bir kısmı geçer. Işık bir ortamdan diğerine geçerken kırılır."),
+T(7,"Hücre Bölünmeleri","mitoz,mayoz,hücre bölünmesi,bölünme","Mitoz bölünmede 1 hücreden aynı kromozom sayılı 2 hücre oluşur (büyüme, onarım). Mayozda kromozom sayısı yarıya iner (üreme hücreleri)."),
+T(8,"DNA ve Kalıtım","dna,kalıtım,genetik,kromozom,baskın,çekinik","DNA kalıtsal bilgiyi taşır. Gen DNA’nın görev birimi, kromozom DNA’nın paketlenmiş halidir. Baskın gen çekinik geni bastırır; insanda 23 çift kromozom vardır."),
+T(8,"Basınç","basınç,yüzey,pascal,sıvı basıncı","Basınç, birim yüzeye dik etki eden kuvvettir: P = F / A. Sıvı basıncı derinlik ve yoğunluk arttıkça artar."),
+T(8,"Asitler ve Bazlar","asit,asitler,bazlar,ph ölçeği,nötrleşme","Asitlerin pH değeri 7’den küçük, bazların büyüktür; pH 7 nötrdür. Asit ve baz tepkimesine nötrleşme denir, tuz ve su oluşur."),
+T(8,"Mevsimler ve İklim","mevsim,iklim,hava olayı,eksen eğikliği","Mevsimler Dünya’nın eksen eğikliği ve Güneş etrafındaki dolanımı sonucu oluşur. Hava durumu kısa süreli, iklim uzun yıllar boyunca görülen ortalama koşullardır."),
+T(8,"Basit Makineler","basit makine,kaldıraç,makara,eğik düzlem,çıkrık","Basit makineler iş kolaylığı sağlar, işten kazanç sağlamaz. Kaldıraç, makara, eğik düzlem, çıkrık ve dişliler basit makinelerdir.")]},
+"Sosyal Bilgiler":{i:"🌍",t:[
+T(5,"Harita Bilgisi","harita,ölçek,paralel,meridyen,enlem,boylam,koordinat","Paraleller ekvatora paralel çizgilerdir ve enlemi, meridyenler kutupları birleştirir ve boylamı gösterir. Ölçek, haritadaki uzaklığın gerçekte kaç kat olduğunu belirtir."),
+T(5,"Türkiye’nin Coğrafi Bölgeleri","coğrafi bölge,karadeniz,akdeniz,marmara,iç anadolu,doğu anadolu,güneydoğu,iklim","Türkiye 7 coğrafi bölgeye ayrılır: Marmara, Ege, Akdeniz, Karadeniz, İç Anadolu, Doğu Anadolu ve Güneydoğu Anadolu. Erzincan Doğu Anadolu Bölgesi’ndedir."),
+T(5,"Demokrasi ve Vatandaşlık","demokrasi,vatandaş,seçim,hak,sorumluluk,anayasa","Demokraside yönetim yetkisi halka aittir; halk seçimle temsilcilerini belirler. Vatandaşların hakları kadar sorumlulukları da vardır. Anayasa devletin temel kurallarını belirler."),
+T(6,"İlk Türk Devletleri","göktürk,uygur,hun,orta asya,türk devleti,kültegin,orhun","Büyük Hun, Göktürk ve Uygur devletleri ilk Türk devletleridir. Göktürklerin bıraktığı Orhun Yazıtları bilinen en eski Türkçe yazılı belgelerdir."),
+T(6,"Nüfus ve Yerleşme","nüfus,yerleşme,göç,şehir,köy,nüfus yoğunluğu","Nüfus yoğunluğu, km² başına düşen kişi sayısıdır. İklim, yer şekilleri ve su kaynakları yerleşmeyi etkiler; köyden kente göç şehir nüfusunu artırır."),
+T(7,"Anadolu Selçuklu Devleti","selçuklu,malazgirt,alparslan,anadolu selçuklu,konya,kösedağ","Alparslan, 1071’de Malazgirt Savaşı’nı kazanarak Anadolu’nun kapılarını Türklere açtı. Anadolu Selçuklu Devleti’nin başkenti Konya idi; Kösedağ Savaşı (1243) sonrası zayıfladı."),
+T(7,"Osmanlı Devleti’nin Kuruluşu","osmanlı,osman bey,kuruluş,söğüt,fetih,istanbul","Osmanlı Devleti, Osman Bey önderliğinde Söğüt ve Domaniç çevresinde 1299 civarında kuruldu. 1453’te Fatih Sultan Mehmet İstanbul’u fethetti, Orta Çağ sona erip Yeni Çağ başladı."),
+T(8,"Milli Uyanış ve Kurtuluş Savaşı","kurtuluş savaşı,samsun,sivas kongresi,erzurum kongresi,tbmm,1919,milli mücadele","Mustafa Kemal 19 Mayıs 1919’da Samsun’a çıktı. Erzurum ve Sivas Kongreleri ulusal iradeyi birleştirdi, 23 Nisan 1920’de TBMM açıldı."),
+T(8,"Cumhuriyet’in İlanı","cumhuriyet,1923,lozan,29 ekim,saltanat","Saltanat 1922’de kaldırıldı, Lozan Antlaşması 1923’te imzalandı ve 29 Ekim 1923’te Cumhuriyet ilan edildi."),
+T(8,"Atatürk İlkeleri ve İnkılapları","atatürk ilkeleri,ilke,inkılap,laiklik,cumhuriyetçilik,halkçılık,devletçilik,milliyetçilik,devrimcilik","Atatürk ilkeleri: cumhuriyetçilik, milliyetçilik, halkçılık, devletçilik, laiklik ve devrimcilik. Harf Devrimi (1928), Medeni Kanun (1926), kadınlara seçme ve seçilme hakkı (1934) önemli inkılaplardır.")]},
+"İngilizce":{i:"🔤",t:[
+T(5,"Simple Present Tense","simple present,geniş zaman,present simple,does,do not","Alışkanlıkları ve genel gerçekleri anlatır. He/She/It ile fiile -s/-es eklenir: She plays tennis. Olumsuz: do not / does not + yalın fiil."),
+T(5,"There is / There are","there is,there are,var yok","Tekil isimlerle there is, çoğul isimlerle there are kullanılır: There is a book on the desk. There are two pens."),
+T(5,"Prepositions of Place","preposition,yer edatları,behind,between,next to,opposite","in (içinde), on (üstünde), under (altında), next to (yanında), behind (arkasında), between (arasında). The cat is under the table."),
+T(5,"Can","can,cannot,yetenek,izin","Can yetenek ve izin bildirir, sonrasında yalın fiil gelir: I can swim. Olumsuz: cannot (can’t). Soru: Can you help me?"),
+T(6,"Present Continuous","present continuous,şimdiki zaman,ing","Şu anda olan eylemler için: am/is/are + fiil-ing. I am studying now. They are playing football."),
+T(6,"Comparatives","comparative,karşılaştırma,than,more,superlative","Kısa sıfatlara -er eklenir: taller than. Uzun sıfatlarda more kullanılır: more interesting than. En üstünlük: the tallest, the most beautiful."),
+T(7,"Past Simple","past simple,geçmiş zaman,did","Geçmişte bitmiş eylemler için: düzenli fiillere -ed eklenir (played), düzensizler ezberlenir (go–went). Olumsuz: did not + yalın fiil."),
+T(7,"Future with Will","will,gelecek zaman,future,going to","Gelecekteki karar ve tahminler için will + yalın fiil: I will help you. Olumsuz: will not (won’t). Planlanmış eylemlerde be going to tercih edilir."),
+T(8,"Present Perfect","present perfect,have been,has been,yakın geçmiş","have/has + fiilin üçüncü hali: I have finished my homework. since belli bir başlangıç noktası, for süre belirtir: for two years, since 2020."),
+T(8,"Modals: Must, Should, May","modal,must,should,may,zorunluluk,tavsiye","Must zorunluluk, should tavsiye, may olasılık/izin bildirir. Modallerden sonra yalın fiil gelir: You should study. You must not run.")]}
+};
+const Q={
+"Matematik":[["3 + 4 × 2 işleminin sonucu kaçtır?",["14","11","10","24"],1],["1/2 + 1/4 kaçtır?",["2/6","3/4","1/6","2/4"],1],["2³ kaçtır?",["6","8","9","5"],1],["Kenarı 5 cm olan karenin çevresi kaç cm’dir?",["10","20","25","15"],1],["Katetleri 3 ve 4 olan dik üçgenin hipotenüsü kaçtır?",["5","6","7","12"],0]],
+"Türkçe":[["Hangisi mecaz anlamlı kullanılmıştır?",["Kırık kalem","Tatlı dilli biri","Sıcak çay","Uzun yol"],1],["“Yüz” sözcüğü hangi tür sözcüktür?",["Eş sesli","Zıt anlamlı","Yansıma","Türemiş"],0],["Hangisi fiilimsidir?",["Koşmak","Okul","Güzel","Masa"],0],["Hangisi doğru yazılmıştır?",["Evde de","Ev de de","Evdede","Ev dede"],0],["“Kalem” sözcüğü hangi ünlü uyumuna uyar?",["Büyük ünlü uyumuna uymaz","Her iki uyuma da uyar","Yalnız küçük uyuma uyar","Uyum aramaz"],0]],
+"Fen Bilimleri":[["Hücrede enerji üreten organel hangisidir?",["Çekirdek","Mitokondri","Hücre zarı","Koful"],1],["Fotosentezde hangi gaz açığa çıkar?",["Oksijen","Azot","Karbondioksit","Hidrojen"],0],["Basınç formülü hangisidir?",["P = F × A","P = F / A","P = A / F","P = F + A"],1],["Kuvvetin birimi hangisidir?",["Joule","Newton","Pascal","Watt"],1],["Paralel bağlı devrede bir ampul sönerse ne olur?",["Hepsi söner","Diğerleri yanmaya devam eder","Hepsi daha parlak yanar","Pil biter"],1]],
+"Sosyal Bilgiler":[["TBMM hangi tarihte açıldı?",["19 Mayıs 1919","23 Nisan 1920","29 Ekim 1923","30 Ağustos 1922"],1],["Orhun Yazıtları hangi devlete aittir?",["Uygur","Göktürk","Hun","Selçuklu"],1],["Boylamı gösteren çizgiler hangisidir?",["Paraleller","Meridyenler","Ekvator","Dönenceler"],1],["İstanbul’u fetheden padişah kimdir?",["Yavuz Sultan Selim","Fatih Sultan Mehmet","Kanuni","Osman Bey"],1],["Erzincan hangi coğrafi bölgededir?",["Karadeniz","İç Anadolu","Doğu Anadolu","Marmara"],2]],
+"İngilizce":[["She ___ football every day.",["play","plays","playing","played"],1],["I ___ studying now.",["is","are","am","be"],2],["Past of “go”?",["goed","went","gone","going"],1],["Tom is ___ than Ali.",["tall","taller","tallest","more tall"],1],["She ___ swim very well.",["cans","can","is can","does can"],1]]
+};
+const DEF=[["Matematik","Türkçe","Fen Bilimleri","Sosyal Bilgiler","İngilizce"],["Fen Bilimleri","Matematik","İngilizce","Türkçe","Sosyal Bilgiler"],["Türkçe","İngilizce","Matematik","Sosyal Bilgiler","Fen Bilimleri"],["Sosyal Bilgiler","Fen Bilimleri","Türkçe","Matematik","İngilizce"],["Matematik","İngilizce","Fen Bilimleri","Türkçe","Sosyal Bilgiler"]];
+const GUN=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma"];
+
+// ---- kimlik doğrulama ----
+const users=()=>st.get('be_users',{});
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('be:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent(s)))}}
+$$('.ac').forEach(f=>{
+ const role=f.elements.role,msg=f.querySelector('.msg');
+ if(role){const upd=()=>{f.querySelector('.f-grade').classList.toggle('hide',role.value!=='student');f.querySelector('.f-link').classList.toggle('hide',role.value!=='parent');f.querySelector('.f-email').classList.toggle('hide',role.value!=='parent')};role.onchange=upd;upd()}
+ f.onsubmit=async e=>{e.preventDefault();msg.textContent='';
+  const m=f.dataset.m,u=f.elements.user.value.trim().toLowerCase(),p=f.elements.pass.value,us=users();
+  if(!u||!p){msg.textContent='Kullanıcı adı ve şifre gerekli.';return}
+  if(SERVER){try{const body=m==='signup'?{username:u,password:p,fullname:f.elements.fullname.value.trim(),role:role.value,grade:f.elements.grade.value,child:f.elements.link.value.trim().toLowerCase(),email:f.elements.email.value.trim()}:{username:u,password:p,mode:m};
+   const r=await api(m==='signup'?'/api/register':'/api/login',{method:'POST',body});tok.set(r.token);me=mk(r.user);await pull();show()}catch(e){msg.textContent=e.message}return}
+  if(m==='signup'){
+   const name=f.elements.fullname.value.trim(),r=role.value;
+   if(!name){msg.textContent='Ad soyad gerekli.';return}
+   if(us[u]){msg.textContent='Bu kullanıcı adı alınmış.';return}
+   if(p.length<6){msg.textContent='Şifre en az 6 karakter olmalı.';return}
+   const rec={name,role:r,pw:await hash(p)};
+   if(r==='student')rec.grade=f.elements.grade.value;
+   else{const l=f.elements.link.value.trim().toLowerCase();if(!us[l]||us[l].role!=='student'){msg.textContent='Öğrenci kullanıcı adı bulunamadı.';return}rec.child=l}
+   us[u]=rec;st.set('be_users',us);login(u,rec);return}
+  const rec=us[u];
+  if(!rec||rec.pw!==await hash(p)){msg.textContent='Kullanıcı adı veya şifre hatalı.';return}
+  if(m==='student'&&rec.role!=='student'||m==='parent'&&rec.role!=='parent'){msg.textContent='Bu hesap türü bu girişle uyuşmuyor.';return}
+  login(u,rec)}});
+function login(u,rec){me={u,...rec};st.set('be_me',u);show()}
+$('#out').onclick=()=>{me=null;tok.set(null);st.set('be_me',null);$$('.ac').forEach(f=>{f.reset();f.querySelector('.msg').textContent=''});show()};
+function show(){if(me&&location.hash!=='#dersler')location.hash='dersler';else if(!me&&location.hash==='#dersler'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}const on=!!me;scrollTo(0,0);$('#landing').classList.toggle('hide',on);$('#app').classList.toggle('hide',!on);$('#out').classList.toggle('hide',!on);$('#who').classList.toggle('hide',!on);
+ if(on){$('#who').textContent=(me.role==='parent'?'Veli: ':'Öğrenci: ')+me.name;$('#vtab').classList.toggle('hide',me.role!=='parent');renderAll();$('#ntabs button[data-v="konu"]').click();['prog','quiz','ask'].forEach(v=>$('#v-'+v).classList.remove('hide'));$('#v-veli').classList.toggle('hide',me.role!=='parent')}}
+
+// ---- gezinme ----
+$$('#ntabs button').forEach(b=>b.onclick=()=>{$$('#ntabs button').forEach(x=>x.classList.toggle('on',x===b));['konu','prog','quiz','ask','veli'].forEach(v=>$('#v-'+v).classList.toggle('hide',v!==b.dataset.v))});
+function renderAll(){grade=me.role==='student'?(me.grade||''):(me.childGrade||(users()[me.child]||{}).grade||'');goal();konu();prog();quizHome();veli()}
+
+// ---- konu anlatımı ----
+const G={};for(const k in D)G[k]=D[k].t.map(t=>t.g);
+let curSub=null,grade='';
+const esc=x=>(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const notesKey=()=>'be_notes_'+(me.role==='parent'?me.child:me.u);
+function konu(){const el=$('#v-konu'),notes=st.get(notesKey(),{}),ro=me.role==='parent';
+ const tops=s=>D[s].t.map((t,i)=>({t,i,g:G[s][i]})).filter(o=>!grade||o.g==grade);
+ let h='<h3>📚 Dersler</h3><div class="tabs">'+['','5','6','7','8'].map(g=>`<button class="gr ${g===grade?'on':''}" data-g="${g}">${g?g+'. sınıf':'Tüm sınıflar'}</button>`).join('')+'</div><div class="grid">'+Object.keys(D).map(s=>`<button class="sub ${s===curSub?'on':''}" data-s="${s}"><b>${D[s].i} ${s}</b><span class="tag">${tops(s).length} konu</span></button>`).join('')+'</div>';
+ if(curSub){const L=tops(curSub);h+=`<h3 style="margin-top:20px">${curSub}</h3>`+(L.length?L.map(o=>`<div class="card" style="background:var(--bg)"><b>${o.t.n}</b> <span class="tag">${o.g}. sınıf</span><p>${o.t.x}</p>${ro?'':`<label>📝 Notum</label><textarea rows="2" data-k="${curSub}|${o.i}" placeholder="Bu konuyla ilgili notunu yaz...">${esc(notes[curSub+'|'+o.i])}</textarea>`}</div>`).join(''):'<p>Bu sınıf için bu derste henüz konu yok.</p>')}
+ el.innerHTML=h;
+ el.querySelectorAll('.sub').forEach(b=>b.onclick=()=>{curSub=b.dataset.s;konu()});
+ el.querySelectorAll('.gr').forEach(b=>b.onclick=()=>{grade=b.dataset.g;konu()});
+ el.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{const n=st.get(notesKey(),{});n[t.dataset.k]=t.value;st.set(notesKey(),n)})}
+
+// ---- günlük hedef ve seri ----
+const fd=x=>x.toLocaleDateString('sv-SE'),dkey=u=>'be_day_'+u;
+const gstate=u=>st.get(dkey(u),{goal:1,days:{}});
+function streak(s){let n=0,d=new Date();const ok=x=>(s.days[fd(x)]||0)>=s.goal;if(!ok(d))d.setDate(d.getDate()-1);while(ok(d)){n++;d.setDate(d.getDate()-1)}return n}
+function bump(u){const s=gstate(u),k=fd(new Date());s.days[k]=(s.days[k]||0)+1;st.set(dkey(u),s);goal()}
+function goal(){const u=me.role==='parent'?me.child:me.u,s=gstate(u),done=s.days[fd(new Date())]||0,n=streak(s),pc=Math.min(100,Math.round(done/s.goal*100));
+ const bd=[[3,'🥉 3 gün'],[7,'🥈 7 gün'],[14,'🥇 14 gün'],[30,'🏆 30 gün']].map(([d,t])=>`<span class="tag" style="${n>=d?'':'opacity:.4'}">${t}</span>`).join(' ');
+ $('#v-goal').innerHTML=`<h3>🎯 Günlük Hedef</h3><div class="row" style="align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><div style="height:14px;border-radius:99px;background:var(--bg);border:1px solid var(--bd);overflow:hidden"><div style="height:100%;width:${pc}%;background:linear-gradient(90deg,var(--pri),var(--pri2))"></div></div><p style="margin:6px 0 0">Bugün: <b>${done}/${s.goal}</b> quiz ${done>=s.goal?'✅ Hedef tamam!':''}</p></div><div style="font-size:1.6rem;font-weight:800">🔥 ${n} gün</div></div><p>${bd}</p>`+(me.role==='parent'?'':`<label>Günlük hedef (quiz sayısı)</label><select id="gsel">${[1,2,3,5].map(x=>`<option ${x===s.goal?'selected':''}>${x}</option>`).join('')}</select>`);
+ const g=$('#gsel');if(g)g.onchange=()=>{s.goal=+g.value;st.set(dkey(u),s);goal()}}
+
+// ---- ders programı ----
+function prog(){const key='be_prog_'+(me.role==='parent'?me.child:me.u);const data=st.get(key,DEF);
+ let h='<h3>Haftalık Ders Programı</h3><p style="color:var(--mut);margin-top:0">Hücrelere tıklayıp düzenleyebilirsin; otomatik kaydedilir.</p><table><tr><th>Ders</th>'+GUN.map(g=>`<th>${g}</th>`).join('')+'</tr>';
+ for(let r=0;r<5;r++){h+=`<tr><th>${r+1}. ders</th>`+GUN.map((g,c)=>`<td><input data-r="${c}" data-c="${r}" value="${data[c][r]}" list="dl"></td>`).join('')+'</tr>'}
+ h+='</table><datalist id="dl">'+Object.keys(D).map(s=>`<option value="${s}">`).join('')+'</datalist>';
+ $('#v-prog').innerHTML=h;
+ $$('#v-prog input').forEach(i=>i.oninput=()=>{data[i.dataset.r][i.dataset.c]=i.value;st.set(key,data)})}
+
+// ---- quiz ----
+const scoresKey=u=>'be_sc_'+u;
+function quizHome(){const el=$('#v-quiz');el.innerHTML='<h3>Quiz</h3><p style="color:var(--mut);margin-top:0">Bir ders seç ve kendini dene.</p><div class="grid">'+Object.keys(Q).map(s=>`<button class="sub" data-s="${s}"><b>${D[s].i} ${s}</b><span class="tag">${Q[s].length} soru</span></button>`).join('')+'</div>';
+ el.querySelectorAll('.sub').forEach(b=>b.onclick=()=>quiz(b.dataset.s))}
+function quiz(s){let i=0,sc=0;const el=$('#v-quiz');
+ const step=()=>{if(i>=Q[s].length){const u=me.role==='parent'?null:me.u;if(u){const a=st.get(scoresKey(u),[]);a.push({s,sc,n:Q[s].length,d:new Date().toLocaleDateString('tr-TR')});st.set(scoresKey(u),a);bump(u);if(SERVER)api('/api/notify',{method:'POST',body:{subject:s,score:sc,total:Q[s].length}}).catch(()=>{})}
+  el.innerHTML=`<h3>${s} – Sonuç</h3><p style="font-size:1.4rem"><b>${sc} / ${Q[s].length}</b> ${sc===Q[s].length?'🎉 Harika!':sc>0?'👍 İyi gidiyor!':'💪 Konuları tekrar edip yeniden dene.'}</p><button class="p" id="again">Başka quiz</button>`;$('#again').onclick=quizHome;veli();return}
+  const [q,o,c]=Q[s][i];el.innerHTML=`<h3>${s} – Soru ${i+1}/${Q[s].length}</h3><p>${q}</p>`+o.map((x,j)=>`<button class="opt" data-j="${j}">${String.fromCharCode(65+j)}) ${x}</button>`).join('');
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;el.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+   el.querySelectorAll('.opt')[c].classList.add('ok');if(j!==c)b.classList.add('no');else sc++;i++;setTimeout(step,900)})};
+ step()}
+
+// ---- veli paneli ----
+function veli(){if(!me||me.role!=='parent')return;const ch=users()[me.child],a=st.get(scoresKey(me.child),[]);
+ $('#v-veli').innerHTML=`<h3>${ch?ch.name:(me.childName||'Öğrenci')} – Gelişim</h3>`+(a.length?'<table><tr><th>Tarih</th><th>Ders</th><th>Sonuç</th></tr>'+a.slice().reverse().map(x=>`<tr><td>${x.d}</td><td>${x.s}</td><td>${x.sc}/${x.n}</td></tr>`).join('')+'</table>':'<p>Henüz çözülmüş quiz yok.</p>')}
+
+// ---- ders asistanı (yalnızca ders konuları) ----
+const chat=$('#chat');
+function say(t,c){const d=document.createElement('div');d.className='b '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+const norm=s=>s.toLocaleLowerCase('tr').replace(/[?!.,]/g,' ');
+let pend=null;
+const SUBS=Object.keys(D),L=x=>x.toLocaleLowerCase('tr');
+const findSub=t=>SUBS.find(s=>t.includes(L(s))||(s==='Fen Bilimleri'&&/\bfen\b/.test(t))||(s==='Sosyal Bilgiler'&&/\bsosyal\b/.test(t)));
+function answer(q){
+ const t=norm(q).trim().replace(/\s+/g,' ');
+ if(pend){const p=pend;pend=null;const j=/^[a-d]\b/.test(t)?'abcd'.indexOf(t[0]):p.o.findIndex(x=>L(x)===t);
+  if(j>=0)return j===p.c?'✅ Doğru, aferin! Yeni soru için “örnek soru sor” yazabilirsin.':`❌ Olmadı. Doğru cevap: ${String.fromCharCode(65+p.c)}) ${p.o[p.c]}`}
+ if(/^(merhaba|selam|günaydın|iyi günler)/.test(t))return 'Merhaba! 👋 Ders konularıyla ilgili soru sorabilir, “örnek soru sor” diyebilir ya da “konular” yazıp bildiğim dersleri görebilirsin.';
+ if(/teşekkür|sağ ol|eyvallah/.test(t))return 'Rica ederim! Başka bir sorun olursa sor. 😊';
+ if(/örnek soru|soru sor|beni test|soru ver/.test(t)){const s=findSub(t)||SUBS[Math.floor(Math.random()*SUBS.length)],[qq,o,c]=Q[s][Math.floor(Math.random()*Q[s].length)];pend={o,c};return `📝 ${s} sorusu:\n\n${qq}\n${o.map((x,i)=>String.fromCharCode(65+i)+') '+x).join('\n')}\n\nCevabını A, B, C veya D olarak yaz.`}
+ if(/^(konular|yardım|neler)|neler sorabilirim|neler biliyorsun/.test(t))return 'Şu derslerde yardımcı olabilirim:\n\n'+SUBS.map(s=>`${D[s].i} ${s}: ${D[s].t.map(x=>x.n.replace(/ \(.*\)/,'')).join(', ')}`).join('\n\n');
+ const ex=t.replace(/(kaç\s*eder|kaçtır|eder|yapar|=)/g,'').replace(/[x×]/g,'*').replace(/÷/g,'/').replace(/,/g,'.').trim();
+ if(/^[\d\s+\-*/().]+$/.test(ex)&&/\d\s*[+\-*/]\s*\d/.test(ex)){try{const r=Function('"use strict";return ('+ex+')')();if(isFinite(r))return `Sonuç: ${+r.toFixed(6)}`}catch(e){}}
+ let best=null,bs=0;
+ for(const s in D)for(const tp of D[s].t){let sc=0;tp.k.forEach(k=>{if(t.includes(k))sc+=k.length});if(sc>bs){bs=sc;best={s,tp}}}
+ if(best&&bs>=3)return `📘 ${best.s} – ${best.tp.n}\n\n${best.tp.x}\n\n💡 Pekiştirmek için “${L(best.s)} örnek soru sor” yazabilirsin.`;
+ const sb=findSub(t);if(sb&&t.split(' ').length<=3)return `${D[sb].i} ${sb} konuları:\n`+D[sb].t.map(x=>'• '+x.n).join('\n')+'\n\nBirini yazarak açıklamasını isteyebilirsin.';
+ if(/(ders|konu|ödev|sınav|formül|ünite|test|sınıf)/.test(t))return 'Bu konu henüz içeriğimde yok. Matematik, Türkçe, Fen Bilimleri, Sosyal Bilgiler veya İngilizce konularından birini daha açık yazar mısın?';
+ return 'Üzgünüm, yalnızca ortaokul derslerindeki konularla ilgili sorulara cevap verebiliyorum. Matematik, Türkçe, Fen Bilimleri, Sosyal Bilgiler veya İngilizce ile ilgili bir soru sorabilirsin. 📚'}
+const hist=[];
+async function send(){const q=$('#q').value.trim();if(!q)return;say(q,'u');$('#q').value='';
+ if(SERVER){try{const r=await api('/api/chat',{method:'POST',body:{message:q,history:hist.slice(-6)}});hist.push({role:'user',content:q},{role:'assistant',content:r.reply});say(r.reply,'a');return}catch(e){}}
+ setTimeout(()=>say(answer(q),'a'),250)}
+$('#send').onclick=send;$('#q').onkeydown=e=>{if(e.key==='Enter')send()};
+
+// ---- başlangıç ----
+(async()=>{SERVER=await ping();
+ if(SERVER){if(tok.get()){try{me=mk(await api('/api/me'));await pull()}catch(e){tok.set(null);me=null}}}
+ else{const u=st.get('be_me',null),us=users();if(u&&us[u])me={u,...us[u]}}
+ show();addEventListener('hashchange',show)})();
+</script>
+</body>
+</html>
